@@ -1,0 +1,1 @@
+{"indexes":[{"collectionGroup":"visits","queryScope":"COLLECTION","fields":[{"fieldPath":"linkId","order":"ASCENDING"},{"fieldPath":"createdAt","order":"DESCENDING"}]}],"fieldOverrides":[]}

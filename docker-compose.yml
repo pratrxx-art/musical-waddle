@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      - NEXT_PUBLIC_FIREBASE_API_KEY=demo
+      - NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=demo.firebaseapp.com
+      - NEXT_PUBLIC_FIREBASE_PROJECT_ID=demo
+      - NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=demo.appspot.com
+      - NEXT_PUBLIC_FIREBASE_APP_ID=1:demo:web:demo
+      - NEXT_PUBLIC_FUNCTIONS_BASE_URL=http://localhost:5001/demo/us-central1

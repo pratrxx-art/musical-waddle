@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthed() { return request.auth != null; }
+    function hasRole(role) { return isAuthed() && request.auth.token.role == role; }
+    match /users/{uid} {
+      allow read, write: if isAuthed() && request.auth.uid == uid || hasRole('admin');
+    }
+    match /links/{id} {
+      allow read: if true;
+      allow create: if isAuthed();
+      allow update, delete: if isAuthed() && resource.data.userId == request.auth.uid || hasRole('admin');
+    }
+    match /{document=**} { allow read, write: if hasRole('admin'); }
+  }
+}
